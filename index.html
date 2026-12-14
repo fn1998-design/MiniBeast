@@ -5,34 +5,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Мой Питомец</title>
     <link rel="stylesheet" href="style.css">
-   <script src="https://telegram.org"></script>
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://yandex.ru', 'ym');
+    <script>
+        document.write('<script src="' + 'https://telegram' + '.org/js/telegram-web-app.js"><\/script>');
+    </script>
 
-    ym(115078981, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://yandex.ru" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document, 'script', 'https://mc.yandex' + '.ru/metrika/tag.js?id=115078981', 'ym');
+
+        ym(115078981, 'init', {
+            ssr: true,
+            webvisor: true,
+            clickmap: true,
+            ecommerce: "dataLayer",
+            accurateTrackBounce: true,
+            trackLinks: true
+        });
+    </script>
+    <!-- /Yandex.Metrika counter -->
 </head>
 <body>
-<!-- Живой слой неба (облака днём, звёзды и звездопад ночью) -->
+    <!-- Живой слой неба -->
     <div class="sky-effects">
-        <!-- Дневные облака -->
         <div class="cloud cloud-1"></div>
         <div class="cloud cloud-2"></div>
         <div class="cloud cloud-3"></div>
-
-        <!-- Ночные звёзды и падающие звёзды -->
         <div class="stars-layer"></div>
         <div class="shooting-star star-1"></div>
         <div class="shooting-star star-2"></div>
     </div>
+
     <!-- Экран выбора и создания питомца -->
     <div id="setup-screen" class="app hidden">
         <header class="header">
@@ -93,7 +100,7 @@
             <div id="sick-badge" class="sick-badge hidden">🤒</div>
             <div id="pet-avatar" class="pet-avatar"></div>
 
-           <!-- Карточка гибели питомца -->
+            <!-- Карточка гибели питомца -->
             <div id="death-card" class="death-card hidden">
                 <img src="images/grave.png" alt="Могилка" class="grave-img" onerror="this.replaceWith('🪦')">
                 <h2 id="death-title">Питомец ушёл на радугу</h2>
@@ -102,7 +109,6 @@
             </div>
         </main>
 
-        <!-- Кнопки ухода (скрываются при гибели) -->
         <footer id="game-controls" class="controls controls-5">
             <button id="btn-feed" class="btn">🍖 Еда</button>
             <button id="btn-play" class="btn">🎾 Игра</button>
@@ -111,7 +117,6 @@
             <button id="btn-heal" class="btn">💊 Лечить</button>
         </footer>
 
-        <!-- Кнопка создания нового зверька после гибели -->
         <footer id="dead-controls" class="hidden">
             <button id="btn-new-after-death" class="btn btn-large">🥚 Завести нового питомца</button>
         </footer>
